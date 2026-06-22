@@ -1,0 +1,20 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model JobApplication {
+  id            String   @id @default(cuid())
+  companyName   String
+  jobTitle      String
+  jobUrl        String?
+  status        String   @default("Applied") // Applied, Interviewing, Offer, Rejected
+  matchScore    Int?     // 0-100
+  aiNotes       String?  // AI generated summary/cover letter draft
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
